@@ -68,7 +68,8 @@
         { "0.FDO/Name": "FDO_profile" },
         { "0.FDO/Description": "This attribute points to a FDO profile. The FDO profile is a template for any FDO record instantiating this profile." },
         { "0.FDO/Cardinality": "1..*" },
-        { "0.FDO/AllowedProfileInProfileRef": "0.FDO/ProfileDef" }
+        { "0.FDO/AllowedProfileInProfileRef": "0.FDO/ProfileDef" },
+        { "0.FDO/AllowedProfileInProfileRef": "0.FDO/Root" }
     ],
     "0.FDO/Name": [
         { "0.FDO/Type": "0.FDO/Profile" },
@@ -232,7 +233,7 @@
         { "0.FDO/Cardinality": "0..1" },
         { "0.FDO/PrimitiveDataType": "boolean" }
     ],
-    "0.FDO/Extends": [
+    "0.FDO/ExtendsProfile": [
         { "0.FDO/Type": "0.FDO/Profile" },
         { "0.FDO/Profile": "0.FDO/AttributeDefProfileRef" },
         { "0.FDO/Profile": "0.FDO/AttributeDefSyntax" },
@@ -290,7 +291,7 @@
     ],
     "0.FDO/VocabularyPrefix": [
         { "0.FDO/Type": "0.FDO/Profile" },
-        { "0.FDO/Profile": "0.FDO/AttributeDefProfileRef" },
+        { "0.FDO/Profile": "0.FDO/AttributeDefSyntax" },
         { "0.FDO/Data": "self" },
         { "0.FDO/Name": "FDO_vocabulary_prefix" },
         { "0.FDO/Description": "Every unique prefix a vocabulary can be identified with when importing it into an FDO. e.g., schema:." },
@@ -302,7 +303,7 @@
         { "0.FDO/Profile": "0.FDO/AttributeDefSyntax" },
         { "0.FDO/Data": "self" },
         { "0.FDO/Name": "FDO_vocabulary_SPARQL_check" },
-        { "0.FDO/Description": "A parameterized SPARQL query (using $TERM% as placeholder) checking whether a term is valid in a vocabulary (output is boolean)." },
+        { "0.FDO/Description": "A parameterized SPARQL query (using $TERM$ as placeholder) checking whether a term is valid in a vocabulary (output is boolean)." },
         { "0.FDO/Cardinality": "0..1" },
         { "0.FDO/PrimitiveDataType": "string" }
     ],
@@ -324,6 +325,7 @@
     ],
     "0.FDO/Root": [
         { "0.FDO/Type": "0.FDO/Profile" },
+        { "0.FDO/Profile": "0.FDO/Root" },
         { "0.FDO/Profile": "0.FDO/ProfileDef" },
         { "0.FDO/Data": "self" },
         { "0.FDO/Name": "FDO_root_profile" },
@@ -340,22 +342,37 @@
         { "0.FDO/Name": "FDO_profile_definition" },
         { "0.FDO/Description": "This FDO defines the profile definition profile. It is the profile that validates any other profile, including itself. It is the template for defining new FDO profiles. Any FDO profile must be valid against this profile." },
         { "0.FDO/Attribute": "0.FDO/Description" },
-        { "0.FDO/Attribute": "0.FDO/Name" },
+        {
+            "0.FDO/Attribute": {
+                "0.FDO/BasicAttribute": "0.FDO/Name",
+                "0.FDO/Cardinality": "1..*"
+            }
+        },
         { "0.FDO/Attribute": "0.FDO/DenyAdditionalAttributes" },
-        { "0.FDO/Attribute": "0.FDO/Extends" },
+        { "0.FDO/Attribute": "0.FDO/ExtendsProfile" },
         { "0.FDO/Attribute": "0.FDO/Attribute" },
-        { "0.FDO/Extends": "0.FDO/Root" }
+        { "0.FDO/ExtendsProfile": "0.FDO/Root" }
     ],
         "0.FDO/AttributeDef": [
         { "0.FDO/Type": "0.FDO/Profile" },
         { "0.FDO/Profile": "0.FDO/ProfileDef" },
         { "0.FDO/Data": "self" },
         { "0.FDO/Name": "FDO_attribute_definition_profile" },
-        { "0.FDO/Description": "This FDO profile is the base template to define new attributes. It is extended by five different templates: 0.FDO/AttributeDefSyntax, 0.FDO/AttributeDefComb, 0.FDO/AttributeDefUnion, 0.FDO/AttributeDefProfileRef, and 0.FDO/AttributeDefAttrRef. Each of those templates can be instantiated to define new attributes based on certain validation rules. An attribute that only instantiates 0.FDO/AttributeDef (and none of the extending templates) is validated to be a string." },
-        { "0.FDO/Extends": "0.FDO/Root" },
-        { "0.FDO/Attribute": "0.FDO/Name" },
+        { "0.FDO/Description": "This FDO profile is the base template to define new attributes. It is extended by six different templates: 0.FDO/AttributeDefSyntax, 0.FDO/AttributeDefComb, 0.FDO/AttributeDefUnion, 0.FDO/AttributeDefProfileRef, 0.FDO/AttributeDefVocabularyRef and 0.FDO/AttributeDefAttrRef. Each of those templates can be instantiated to define new attributes based on certain validation rules. An attribute that only instantiates 0.FDO/AttributeDef (and none of the extending templates) is validated to be a string." },
+        { "0.FDO/ExtendsProfile": "0.FDO/Root" },
+        {
+            "0.FDO/Attribute": {
+                "0.FDO/BasicAttribute": "0.FDO/Name",
+                "0.FDO/Cardinality": "1..*"
+            }
+        },
         { "0.FDO/Attribute": "0.FDO/Description" },
-        { "0.FDO/Attribute": "0.FDO/Cardinality" },
+        {
+            "0.FDO/Attribute": {
+                "0.FDO/BasicAttribute": "0.FDO/Cardinality",
+                "0.FDO/Cardinality": "1"
+            }
+        },
         { "0.FDO/Attribute": "0.FDO/ValidationStrategyForCombination" }
     ],
     "0.FDO/AttributeDefSyntax": [
@@ -364,7 +381,7 @@
         { "0.FDO/Data": "self" },
         { "0.FDO/Name": "FDO_attribute_definition_profile_" },
         { "0.FDO/Description": "This profile is the template to define new basic attributes (i.e., attributes that are based on syntactically validatable expressions)." },
-        { "0.FDO/Extends": "0.FDO/AttributeDef" },
+        { "0.FDO/ExtendsProfile": "0.FDO/AttributeDef" },
         { "0.FDO/Attribute": "0.FDO/Regex" },
         { "0.FDO/Attribute": "0.FDO/NumericInterval" },
         { "0.FDO/Attribute": "0.FDO/Whitelist" },
@@ -378,7 +395,7 @@
         { "0.FDO/Name": "FDO_attribute_definition_profile_for_profile_referencing" },
         { "0.FDO/Description": "This profile is the template to define a new attribute that uses the profile referencing mechanism." },
         { "0.FDO/Attribute": "0.FDO/AllowedProfileInProfileRef" },
-        { "0.FDO/Extends": "0.FDO/AttributeDef" }
+        { "0.FDO/ExtendsProfile": "0.FDO/AttributeDef" }
     ],
     "0.FDO/AttributeDefAttrRef": [
         { "0.FDO/Type": "0.FDO/Profile" },
@@ -386,7 +403,7 @@
         { "0.FDO/Data": "self" },
         { "0.FDO/Name": "FDO_attribute_definition_profile_" },
         { "0.FDO/Description": "This profile is the template to define a new attribute that uses the attribute referencing mechanism." },
-        { "0.FDO/Extends": "0.FDO/AttributeDef" },
+        { "0.FDO/ExtendsProfile": "0.FDO/AttributeDef" },
         { "0.FDO/Attribute": "0.FDO/AllowedAttributeInAttrRef" },
         { "0.FDO/Attribute": "0.FDO/AllowedPlainNameInAttrRef" }
     ],
@@ -397,7 +414,7 @@
         { "0.FDO/Name": "FDO_attribute_definition_profile_for_inline_combination" },
         { "0.FDO/Description": "This profile is the template to define a new attribute that is an inline combination of existing attributes." },
         { "0.FDO/Attribute": "0.FDO/AllowedAttributeInCombination" },
-        { "0.FDO/Extends": "0.FDO/AttributeDef" }
+        { "0.FDO/ExtendsProfile": "0.FDO/AttributeDef" }
     ],
     "0.FDO/AttributeDefUnion": [
         { "0.FDO/Type": "0.FDO/Profile" },
@@ -405,7 +422,7 @@
         { "0.FDO/Data": "self" },
         { "0.FDO/Name": "FDO_attribute_definition_profile_for_union" },
         { "0.FDO/Description": "This profile is the template to define a new attribute that is a union of existing attributes." },
-        { "0.FDO/Extends": "0.FDO/AttributeDef" },
+        { "0.FDO/ExtendsProfile": "0.FDO/AttributeDef" },
         { "0.FDO/Attribute": "0.FDO/AllowedAttributeInUnion" }
     ],
     "0.FDO/AttributeDefVocabularyRef": [
@@ -414,7 +431,7 @@
         { "0.FDO/Data": "self" },
         { "0.FDO/Name": "FDO_attribute_definition_profile_for_external_vocabulary_referencing" },
         { "0.FDO/Description": "This profile is the template to define a new attribute that uses the external vocabulary referencing mechanism." },
-        { "0.FDO/Extends": "0.FDO/AttributeDef" },
+        { "0.FDO/ExtendsProfile": "0.FDO/AttributeDef" },
         { "0.FDO/Attribute": "0.FDO/ImportVocabulary" },
         { "0.FDO/Attribute": "0.FDO/SPARQL_Check" }
     ],
@@ -424,7 +441,7 @@
         { "0.FDO/Data": "self" },
         { "0.FDO/Name": "FDO_vocabulary_defintion_profile" },
         { "0.FDO/Description": "This profile specifies how to describe vocabularies such that they can be imported into an FDO." },
-        { "0.FDO/Extends": "0.FDO/Root" },
+        { "0.FDO/ExtendsProfile": "0.FDO/Root" },
         { "0.FDO/Attribute": "0.FDO/Name" },
         { "0.FDO/Attribute": "0.FDO/Description" },
         { "0.FDO/Attribute": "0.FDO/VocabularyPrefix" },
