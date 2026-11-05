@@ -12,7 +12,7 @@
         { "0.FDO/Profile": "0.FDO/AttributeDefUnion" },
         { "0.FDO/Data": "self" },
         { "0.FDO/Name": "FDO_data" },
-        { "0.FDO/Description": "The 0.FDO/Data attribute is the entry point to find the data associated with an FDO. If the identified resource is physical or conceptual, the string \"self\" is used. If the resource it digital, 0.FDO/Data points to the Attribute that references the digital resource." },
+        { "0.FDO/Description": "The 0.FDO/Data attribute is the entry point to find the data associated with an FDO. If the identified resource is physical or conceptual, the string \"self\" is used. If the resource is digital, 0.FDO/Data points to the Attribute that references the digital resource." },
         { "0.FDO/Cardinality": "1..*" },
         { "0.FDO/AllowedAttributeInUnion": "0.FDO/DataAsSelf" },
         { "0.FDO/AllowedAttributeInUnion": "0.FDO/DataAsAttrRef" }
@@ -32,7 +32,7 @@
         { "0.FDO/Profile": "0.FDO/AttributeDefAttrRef" },
         { "0.FDO/Data": "self" },
         { "0.FDO/Name": "FDO_data_as_attr" },
-        { "0.FDO/Description": "If the identified resource it digital, 0.FDO/Data points to the attribute that references the digital resource." },
+        { "0.FDO/Description": "If the identified resource is digital, 0.FDO/Data points to the attribute that references the digital resource." },
         { "0.FDO/Cardinality": "0..*" }
     ],
     "0.FDO/Metadata": [
@@ -58,7 +58,7 @@
         { "0.FDO/Profile": "0.FDO/AttributeDefAttrRef" },
         { "0.FDO/Data": "self" },
         { "0.FDO/Name": "FDO_metadata_as_attr" },
-        { "0.FDO/Description": "If the identified resource it digital, 0.FDO/Metadata points to the attribute that references the digital resource." },
+        { "0.FDO/Description": "If the identified resource is digital, 0.FDO/Metadata points to the attribute that references the digital resource." },
         { "0.FDO/Cardinality": "0..*" }
     ],
     "0.FDO/Profile": [
@@ -198,7 +198,8 @@
         { "0.FDO/AllowedProfileInProfileRef": "0.FDO/AttributeDefUnion" },
         { "0.FDO/AllowedProfileInProfileRef": "0.FDO/AttributeDefComb" },
         { "0.FDO/AllowedProfileInProfileRef": "0.FDO/AttributeDefAttrRef" },
-        { "0.FDO/AllowedProfileInProfileRef": "0.FDO/AttributeDefProfileRef" }
+        { "0.FDO/AllowedProfileInProfileRef": "0.FDO/AttributeDefProfileRef" },
+        { "0.FDO/AllowedProfileInProfileRef": "0.FDO/AttributeDefVocabularyRef"}
     ],
     "0.FDO/BasicAttribute": [
         { "0.FDO/Type": "0.FDO/Profile" },
@@ -212,7 +213,8 @@
         { "0.FDO/AllowedProfileInProfileRef": "0.FDO/AttributeDefUnion" },
         { "0.FDO/AllowedProfileInProfileRef": "0.FDO/AttributeDefComb" },
         { "0.FDO/AllowedProfileInProfileRef": "0.FDO/AttributeDefAttrRef" },
-        { "0.FDO/AllowedProfileInProfileRef": "0.FDO/AttributeDefProfileRef" }
+        { "0.FDO/AllowedProfileInProfileRef": "0.FDO/AttributeDefProfileRef" },
+        { "0.FDO/AllowedProfileInProfileRef": "0.FDO/AttributeDefVocabularyRef"}
     ],
     "0.FDO/RefinedAttribute": [
         { "0.FDO/Type": "0.FDO/Profile" },
@@ -259,7 +261,7 @@
         { "0.FDO/Profile": "0.FDO/AttributeDefSyntax" },
         { "0.FDO/Data": "self" },
         { "0.FDO/Name": "FDO_validation_strategy_for_combination" },
-        { "0.FDO/Description": "An attribute can use several validation mechanisms simultaneously. Which validation mechanism applies depends on the profile(s) used by the attribute definition: 0.FDO/AttributeDefSyntax, 0.FDO/AttributeDefComb, 0.FDO/AttributeDefUnion, 0.FDO/AttributeDefProfileRef, and 0.FDO/AttributeDefAttrRef. If several of these profiles are used by one attribute definition, 0.FDO/ValidationStrategyForCombination determines whether at least one validation mechanism must apply (anyof), or all of them (allof). The default is allof, in which case the attribute can be omitted." },
+        { "0.FDO/Description": "An attribute can use several validation mechanisms simultaneously. Which validation mechanism applies depends on the profile(s) used by the attribute definition: 0.FDO/AttributeDefSyntax, 0.FDO/AttributeDefComb, 0.FDO/AttributeDefUnion, 0.FDO/AttributeDefProfileRef, 0.FDO/AttributeDefVocabularyRef, and 0.FDO/AttributeDefAttrRef. If several of these profiles are used by one attribute definition, 0.FDO/ValidationStrategyForCombination determines whether at least one validation mechanism must apply (anyof), or all of them (allof). The default is allof, in which case the attribute can be omitted." },
         { "0.FDO/Cardinality": "0..1" },
         { "0.FDO/PrimitiveDataType": "string" },
         { "0.FDO/Whitelist": "anyof" },
@@ -329,7 +331,7 @@
         { "0.FDO/Profile": "0.FDO/ProfileDef" },
         { "0.FDO/Data": "self" },
         { "0.FDO/Name": "FDO_root_profile" },
-        { "0.FDO/Description": "This FDO defines the root profile. Any FDO must be valid against the root profile. The root profile requires three attributes: 0.FDO/Type, 0.FDO/Profile, 0.FDO/Data.These three attributes must be used in any FDO. The root profile can and should be extended by other profiles." },
+        { "0.FDO/Description": "This FDO defines the root profile. Any FDO must be valid against the root profile. The root profile requires three attributes: 0.FDO/Type, 0.FDO/Profile, 0.FDO/Data. These three attributes must be used in any FDO. The root profile can and should be extended by other profiles." },
         { "0.FDO/Attribute": "0.FDO/Type" },
         { "0.FDO/Attribute": "0.FDO/Data" },
         { "0.FDO/Attribute": "0.FDO/Metadata" },
