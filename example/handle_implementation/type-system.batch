@@ -16,7 +16,7 @@ CREATE 21.11101/Data
 2 21.11101/Profile 86400 1110 UTF8 21.11101/AttributeDefUnion
 3 21.11101/Data 86400 1110 UTF8 self
 4 21.11101/Name 86400 1110 UTF8 FDO_data
-5 21.11101/Description 86400 1110 UTF8 The 21.11101/Data attribute is the entry point to find the data associated with an FDO. If the identified resource is physical or conceptual, the string "self" is used. If the resource it digital, 21.11101/Data points to the Attribute that references the digital resource.
+5 21.11101/Description 86400 1110 UTF8 The 21.11101/Data attribute is the entry point to find the data associated with an FDO. If the identified resource is physical or conceptual, the string "self" is used. If the resource is digital, 21.11101/Data points to the Attribute that references the digital resource.
 6 21.11101/Cardinality 86400 1110 UTF8 1..*
 7 21.11101/AllowedAttributeInUnion 86400 1110 UTF8 21.11101/DataAsSelf
 8 21.11101/AllowedAttributeInUnion 86400 1110 UTF8 21.11101/DataAsAttrRef
@@ -38,7 +38,7 @@ CREATE 21.11101/DataAsAttrRef
 2 21.11101/Profile 86400 1110 UTF8 21.11101/AttributeDefAttrRef
 3 21.11101/Data 86400 1110 UTF8 self
 4 21.11101/Name 86400 1110 UTF8 FDO_data_as_attr
-5 21.11101/Description 86400 1110 UTF8 If the identified resource it digital, 21.11101/Data points to the attribute that references the digital resource.
+5 21.11101/Description 86400 1110 UTF8 If the identified resource is digital, 21.11101/Data points to the attribute that references the digital resource.
 6 21.11101/Cardinality 86400 1110 UTF8 0..*
 
 CREATE 21.11101/Metadata
@@ -67,7 +67,7 @@ CREATE 21.11101/MetadataAsAttrRef
 2 21.11101/Profile 86400 1110 UTF8 21.11101/AttributeDefAttrRef
 3 21.11101/Data 86400 1110 UTF8 self
 4 21.11101/Name 86400 1110 UTF8 FDO_metadata_as_attr
-5 21.11101/Description 86400 1110 UTF8 If the identified resource it digital, 21.11101/Metadata points to the attribute that references the digital resource.
+5 21.11101/Description 86400 1110 UTF8 If the identified resource is digital, 21.11101/Metadata points to the attribute that references the digital resource.
 6 21.11101/Cardinality 86400 1110 UTF8 0..*
 
 CREATE 21.11101/Profile
@@ -211,7 +211,7 @@ CREATE 21.11101/AllowedAttributeInCombination
 CREATE 21.11101/AllowedAttributeInUnion
 100 HS_ADMIN 86400 1110 ADMIN 301:111111111111:0.NA/21.11101
 1 21.11101/Type 86400 1110 UTF8 21.11101/Profile
-2 21.11101/Profile 86400 1110 UTF8 21.11101/AttributeDefUnion
+2 21.11101/Profile 86400 1110 UTF8 21.11101/AttributeDefProfileRef
 3 21.11101/Data 86400 1110 UTF8 self
 4 21.11101/Name 86400 1110 UTF8 FDO_allowed_attribute_in_union
 5 21.11101/Description 86400 1110 UTF8 An attribute that is part of a union. The value is either a reference to an attribute, or a combination of an attribute and a localized cardinality.
@@ -222,6 +222,7 @@ CREATE 21.11101/AllowedAttributeInUnion
 10 21.11101/AllowedProfileInProfileRef 86400 1110 UTF8 21.11101/AttributeDefComb
 11 21.11101/AllowedProfileInProfileRef 86400 1110 UTF8 21.11101/AttributeDefAttrRef
 12 21.11101/AllowedProfileInProfileRef 86400 1110 UTF8 21.11101/AttributeDefProfileRef
+13 21.11101/AllowedProfileInProfileRef 86400 1110 UTF8 21.11101/AttributeDefVocabularyRef
 
 CREATE 21.11101/BasicAttribute
 100 HS_ADMIN 86400 1110 ADMIN 301:111111111111:0.NA/21.11101
@@ -237,6 +238,7 @@ CREATE 21.11101/BasicAttribute
 10 21.11101/AllowedProfileInProfileRef 86400 1110 UTF8 21.11101/AttributeDefComb
 11 21.11101/AllowedProfileInProfileRef 86400 1110 UTF8 21.11101/AttributeDefAttrRef
 12 21.11101/AllowedProfileInProfileRef 86400 1110 UTF8 21.11101/AttributeDefProfileRef
+13 21.11101/AllowedProfileInProfileRef 86400 1110 UTF8 21.11101/AttributeDefVocabularyRef
 
 CREATE 21.11101/RefinedAttribute
 100 HS_ADMIN 86400 1110 ADMIN 301:111111111111:0.NA/21.11101
@@ -288,7 +290,7 @@ CREATE 21.11101/ValidationStrategyForCombination
 2 21.11101/Profile 86400 1110 UTF8 21.11101/AttributeDefSyntax
 3 21.11101/Data 86400 1110 UTF8 self
 4 21.11101/Name 86400 1110 UTF8 FDO_validation_strategy_for_combination
-5 21.11101/Description 86400 1110 UTF8 An attribute can use several validation mechanisms simultaneously. Which validation mechanism applies depends on the profile(s) used by the attribute definition: 21.11101/AttributeDefSyntax, 21.11101/AttributeDefComb, 21.11101/AttributeDefUnion, 21.11101/AttributeDefProfileRef, and 21.11101/AttributeDefAttrRef. If several of these profiles are used by one attribute definition, 21.11101/ValidationStrategyForCombination determines whether at least one validation mechanism must apply (anyof), or all of them (allof). The default is allof, in which case the attribute can be omitted.
+5 21.11101/Description 86400 1110 UTF8 An attribute can use several validation mechanisms simultaneously. Which validation mechanism applies depends on the profile(s) used by the attribute definition: 21.11101/AttributeDefSyntax, 21.11101/AttributeDefComb, 21.11101/AttributeDefUnion, 21.11101/AttributeDefProfileRef, 21.11101/AttributeDefVocabularyRef, and 21.11101/AttributeDefAttrRef. If several of these profiles are used by one attribute definition, 21.11101/ValidationStrategyForCombination determines whether at least one validation mechanism must apply (anyof), or all of them (allof). The default is allof, in which case the attribute can be omitted.
 6 21.11101/Cardinality 86400 1110 UTF8 0..1
 7 21.11101/PrimitiveDataType 86400 1110 UTF8 string
 8 21.11101/Whitelist 86400 1110 UTF8 anyof
@@ -364,7 +366,7 @@ CREATE 21.11101/Root
 3 21.11101/Profile 86400 1110 UTF8 21.11101/ProfileDef
 4 21.11101/Data 86400 1110 UTF8 self
 5 21.11101/Name 86400 1110 UTF8 FDO_root_profile
-6 21.11101/Description 86400 1110 UTF8 This FDO defines the root profile. Any FDO must be valid against the root profile. The root profile requires three attributes: 21.11101/Type, 21.11101/Profile, 21.11101/Data.These three attributes must be used in any FDO. The root profile can and should be extended by other profiles.
+6 21.11101/Description 86400 1110 UTF8 This FDO defines the root profile. Any FDO must be valid against the root profile. The root profile requires three attributes: 21.11101/Type, 21.11101/Profile, 21.11101/Data. These three attributes must be used in any FDO. The root profile can and should be extended by other profiles.
 7 21.11101/Attribute 86400 1110 UTF8 21.11101/Type
 8 21.11101/Attribute 86400 1110 UTF8 21.11101/Data
 9 21.11101/Attribute 86400 1110 UTF8 21.11101/Metadata
