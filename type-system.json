@@ -188,7 +188,7 @@
     ],
     "0.FDO/AllowedAttributeInUnion": [
         { "0.FDO/Type": "0.FDO/Profile" },
-        { "0.FDO/Profile": "0.FDO/AttributeDefUnion" },
+        { "0.FDO/Profile": "0.FDO/AttributeDefProfileRef" },
         { "0.FDO/Data": "self" },
         { "0.FDO/Name": "FDO_allowed_attribute_in_union" },
         { "0.FDO/Description": "An attribute that is part of a union. The value is either a reference to an attribute, or a combination of an attribute and a localized cardinality." },
