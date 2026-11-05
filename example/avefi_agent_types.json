@@ -1,0 +1,213 @@
+{
+    "0.FDO/AttributeDefHasName": [
+        {
+            "0.FDO/Type": "0.FDO/Profile"
+        },
+        {
+            "0.FDO/Profile": "0.FDO/AttributeDefSyntax"
+        },
+        {
+            "0.FDO/Data": "self"
+        },
+        {
+            "0.FDO/Name": "has_name"
+        },
+        {
+            "0.FDO/Description": "The official name of the entity."
+        },
+        {
+            "0.FDO/Cardinality": "1..1"
+        },
+        {
+            "0.FDO/PrimitiveDataType": "string"
+        }
+    ],
+    "0.FDO/AttributeDefAgentType": [
+        {
+            "0.FDO/Type": "0.FDO/Profile"
+        },
+        {
+            "0.FDO/Profile": "0.FDO/AttributeDefSyntax"
+        },
+        {
+            "0.FDO/Data": "self"
+        },
+        {
+            "0.FDO/Name": "agent_type"
+        },
+        {
+            "0.FDO/Description": "The type of the agent (e.g., CorporateBody)."
+        },
+        {
+            "0.FDO/Cardinality": "1..1"
+        },
+        {
+            "0.FDO/PrimitiveDataType": "string"
+        },
+        {
+            "0.FDO/Whitelist": "CorporateBody"
+        }
+    ],
+    "0.FDO/AttributeDefURL": [
+        {
+            "0.FDO/Type": "0.FDO/Profile"
+        },
+        {
+            "0.FDO/Profile": "0.FDO/AttributeDefSyntax"
+        },
+        {
+            "0.FDO/Data": "self"
+        },
+        {
+            "0.FDO/Name": "URL"
+        },
+        {
+            "0.FDO/Description": "The canonical URL of the data provider's public interface or search endpoint."
+        },
+        {
+            "0.FDO/Cardinality": "1..1"
+        },
+        {
+            "0.FDO/PrimitiveDataType": "string"
+        },
+        {
+            "0.FDO/Regex": "^https?://\\S+$"
+        }
+    ],
+    "0.FDO/AttributeDefOU": [
+        {
+            "0.FDO/Type": "0.FDO/Profile"
+        },
+        {
+            "0.FDO/Profile": "0.FDO/AttributeDefSyntax"
+        },
+        {
+            "0.FDO/Data": "self"
+        },
+        {
+            "0.FDO/Name": "OU"
+        },
+        {
+            "0.FDO/Description": "The AcademicCloud organizational unit (OU) ID used for access control and affiliation-based privileges."
+        },
+        {
+            "0.FDO/Cardinality": "0..1"
+        },
+        {
+            "0.FDO/PrimitiveDataType": "string"
+        },
+        {
+            "0.FDO/Regex": "^[a-zA-Z0-9_-]+$"
+        }
+    ],
+    "0.FDO/AttributeDefSameAs": [
+        {
+            "0.FDO/Type": "0.FDO/Profile"
+        },
+        {
+            "0.FDO/Profile": "0.FDO/AttributeDefComb"
+        },
+        {
+            "0.FDO/Data": "self"
+        },
+        {
+            "0.FDO/Name": "same_as"
+        },
+        {
+            "0.FDO/Description": "A single entry in the 'same_as' array, linking the agent to an external identifier system."
+        },
+        {
+            "0.FDO/Cardinality": "1..1"
+        },
+        {
+            "0.FDO/AllowedAttributeInCombination": "0.FDO/AttributeDefCategory"
+        },
+        {
+            "0.FDO/AllowedAttributeInCombination": "0.FDO/AttributeDefId"
+        }
+    ],
+    "0.FDO/AttributeDefCategory": [
+        {
+            "0.FDO/Type": "0.FDO/Profile"
+        },
+        {
+            "0.FDO/Profile": "0.FDO/AttributeDefSyntax"
+        },
+        {
+            "0.FDO/Data": "self"
+        },
+        {
+            "0.FDO/Name": "category"
+        },
+        {
+            "0.FDO/Description": "The category of the identifier."
+        },
+        {
+            "0.FDO/Cardinality": "1..1"
+        },
+        {
+            "0.FDO/PrimitiveDataType": "string"
+        },
+        {
+            "0.FDO/Regex": "^avefi:"
+        }
+    ],
+    "0.FDO/AttributeDefId": [
+        {
+            "0.FDO/Type": "0.FDO/Profile"
+        },
+        {
+            "0.FDO/Profile": "0.FDO/AttributeDefSyntax"
+        },
+        {
+            "0.FDO/Data": "self"
+        },
+        {
+            "0.FDO/Name": "id"
+        },
+        {
+            "0.FDO/Description": "The identifier value in the external system (e.g., DE-MUS-407010)."
+        },
+        {
+            "0.FDO/Cardinality": "1..1"
+        },
+        {
+            "0.FDO/PrimitiveDataType": "string"
+        }
+    ],
+    "0.FDO/ProfileDefAvefiAgent": [
+        {
+            "0.FDO/Type": "0.FDO/Profile"
+        },
+        {
+            "0.FDO/Profile": "0.FDO/ProfileDef"
+        },
+        {
+            "0.FDO/Data": "self"
+        },
+        {
+            "0.FDO/Name": "avefi_agent_profile"
+        },
+        {
+            "0.FDO/Description": "A profile for AVefi agents containing name, type, URL, OU, and same_as linking."
+        },
+        {
+            "0.FDO/Attribute": "0.FDO/AttributeDefHasName"
+        },
+        {
+            "0.FDO/Attribute": "0.FDO/AttributeDefAgentType"
+        },
+        {
+            "0.FDO/Attribute": "0.FDO/AttributeDefURL"
+        },
+        {
+            "0.FDO/Attribute": "0.FDO/AttributeDefOU"
+        },
+        {
+            "0.FDO/Attribute": "0.FDO/AttributeDefSameAs"
+        },
+        {
+            "0.FDO/ExtendsProfile": "0.FDO/Root"
+        }
+    ]
+}

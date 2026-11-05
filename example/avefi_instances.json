@@ -1,0 +1,118 @@
+{
+  "0.FDO/SDK": [
+    {
+      "0.FDO/Type": "0.FDO/AttributeDefAgentType"
+    },
+    {
+      "0.FDO/Profile": "0.FDO/ProfileDefAvefiAgent"
+    },
+    {
+      "0.FDO/Data": "self"
+    },
+    {
+      "0.FDO/AttributeDefHasName": "Stiftung Deutsche Kinemathek - Museum für Film und Fernsehen"
+    },
+    {
+      "0.FDO/AttributeDefAgentType": "CorporateBody"
+    },
+    {
+      "0.FDO/AttributeDefURL": "https://www.av-efi.net/search/?has_issuer_name[0]=Deutsche+Kinemathek+-+Museum+f%C3%BCr+Film+und+Fernsehen"
+    },
+    {
+      "0.FDO/AttributeDefOU": "sdk"
+    },
+    {
+      "0.FDO/AttributeDefSameAs": {
+        "0.FDO/AttributeDefCategory": "avefi:ISILResource",
+        "0.FDO/AttributeDefId": "DE-MUS-407010"
+      }
+    }
+  ],
+  "0.FDO/FMD": [
+    {
+      "0.FDO/Type": "0.FDO/AttributeDefAgentType"
+    },
+    {
+      "0.FDO/Profile": "0.FDO/ProfileDefAvefiAgent"
+    },
+    {
+      "0.FDO/Data": "self"
+    },
+    {
+      "0.FDO/AttributeDefHasName": "Filmmuseum der Landeshauptstadt Düsseldorf"
+    },
+    {
+      "0.FDO/AttributeDefAgentType": "CorporateBody"
+    },
+    {
+      "0.FDO/AttributeDefURL": "https://www.av-efi.net/search/?has_issuer_name[0]=Filmmuseum+der+Landeshauptstadt+D%C3%BCsseldorf"
+    },
+    {
+      "0.FDO/AttributeDefOU": "fmd"
+    },
+    {
+      "0.FDO/AttributeDefSameAs": {
+        "0.FDO/AttributeDefCategory": "avefi:ISILResource",
+        "0.FDO/AttributeDefId": "DE-MUS-432511"
+      }
+    }
+  ],
+  "0.FDO/TIB": [
+    {
+      "0.FDO/Type": "0.FDO/AttributeDefAgentType"
+    },
+    {
+      "0.FDO/Profile": "0.FDO/ProfileDefAvefiAgent"
+    },
+    {
+      "0.FDO/Data": "self"
+    },
+    {
+      "0.FDO/AttributeDefHasName": "Technische Informationsbibliothek (TIB)"
+    },
+    {
+      "0.FDO/AttributeDefAgentType": "CorporateBody"
+    },
+    {
+      "0.FDO/AttributeDefURL": "https://www.av-efi.net/search/?has_issuer_name[0]=Technische+Informationsbibliothek+(TIB)"
+    },
+    {
+      "0.FDO/AttributeDefOU": "tib"
+    },
+    {
+      "0.FDO/AttributeDefSameAs": {
+        "0.FDO/AttributeDefCategory": "avefi:ISILResource",
+        "0.FDO/AttributeDefId": "DE-89"
+      }
+    }
+  ],
+  "0.FDO/HDF": [
+    {
+      "0.FDO/Type": "0.FDO/AttributeDefAgentType"
+    },
+    {
+      "0.FDO/Profile": "0.FDO/ProfileDefAvefiAgent"
+    },
+    {
+      "0.FDO/Data": "self"
+    },
+    {
+      "0.FDO/AttributeDefHasName": "Haus des Dokumentarfilms"
+    },
+    {
+      "0.FDO/AttributeDefAgentType": "CorporateBody"
+    },
+    {
+      "0.FDO/AttributeDefURL": "https://www.av-efi.net/search/?has_issuer_name%5B0%5D=Haus%20des%20Dokumentarfilms"
+    },
+    {
+      "0.FDO/AttributeDefOU": "hdf"
+    },
+    {
+      "0.FDO/AttributeDefSameAs": {
+        "0.FDO/AttributeDefCategory": "avefi:ISILResource",
+        "0.FDO/AttributeDefId": "DE-2282"
+      }
+    }
+  ]
+}
