@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:fdo="https://www.fairdo.org/xml/1.0"
+           targetNamespace="https://www.fairdo.org/xml/1.0"
+           elementFormDefault="qualified"
+           attributeFormDefault="unqualified"
+           version="1.0">
+
+  <xs:element name="TypeSystem">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="fdo:FDORecord" minOccurs="1" maxOccurs="unbounded"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="FDORecord">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="fdo:Attribute" minOccurs="1" maxOccurs="unbounded"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="Attribute">
+    <xs:complexType>
+      <xs:choice>
+        <xs:element ref="fdo:Value"/>
+        <xs:element ref="fdo:Object"/>
+      </xs:choice>
+      <xs:attribute name="pid" type="xs:string" use="required"/>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="Value" type="xs:string"/>
+
+  <xs:element name="Object">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="fdo:Field" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="Field">
+    <xs:complexType>
+      <xs:simpleContent>
+        <xs:extension base="xs:string">
+          <xs:attribute name="name" type="xs:string" use="required"/>
+        </xs:extension>
+      </xs:simpleContent>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>
