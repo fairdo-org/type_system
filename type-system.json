@@ -199,7 +199,7 @@
         { "0.FDO/Type": "0.FDO/Profile" },
         { "0.FDO/Profile": "0.FDO/AttributeDefSyntax" },
         { "0.FDO/Data": "self" },
-        { "0.FDO/Name": "FDO_prohibition_of_additional_ attributes" },
+        { "0.FDO/Name": "FDO_prohibition_of_additional_attributes" },
         { "0.FDO/Description": "If this attribute is not set or has a false value, additional attributes are allowed (recommended value)" },
         { "0.FDO/Cardinality": "0..1" },
         { "0.FDO/PrimitiveDataType": "boolean" }
@@ -337,7 +337,12 @@
             }
         },
         { "0.FDO/Attribute": "0.FDO/Description" },
-        { "0.FDO/Attribute": "0.FDO/Cardinality" },
+        {
+            "0.FDO/Attribute": {
+                "0.FDO/BasicAttribute": "0.FDO/Cardinality",
+                "0.FDO/Cardinality": "1"
+            }
+        },
         { "0.FDO/Attribute": "0.FDO/ValidationStrategyForCombination" }
     ],
     "0.FDO/AttributeDefSyntax": [
@@ -414,7 +419,7 @@
         { "0.FDO/Type": "0.FDO/Profile" },
         { "0.FDO/Profile": "0.FDO/ProfileDef" },
         { "0.FDO/Data": "self" },
-        { "0.FDO/Name": "FDO_vocabulary_defintion_profile" },
+        { "0.FDO/Name": "FDO_vocabulary_definition_profile" },
         { "0.FDO/Description": "This profile specifies how to describe vocabularies such that they can be imported into an FDO." },
         { "0.FDO/ExtendsProfile": "0.FDO/Root" },
         {
