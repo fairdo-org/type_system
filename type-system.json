@@ -351,7 +351,12 @@
         { "0.FDO/Attribute": "0.FDO/NumericInterval" },
         { "0.FDO/Attribute": "0.FDO/Whitelist" },
         { "0.FDO/Attribute": "0.FDO/Blacklist" },
-        { "0.FDO/Attribute": "0.FDO/PrimitiveDataType" }
+        {
+            "0.FDO/Attribute": {
+                "0.FDO/BasicAttribute": "0.FDO/PrimitiveDataType",
+                "0.FDO/Cardinality": "1"
+            }
+        }
     ],
     "0.FDO/AttributeDefProfileRef": [
         { "0.FDO/Type": "0.FDO/Profile" },
@@ -400,7 +405,7 @@
         {
             "0.FDO/Attribute": {
                 "0.FDO/BasicAttribute": "0.FDO/ImportVocabulary",
-                "0.FDO/Cardinality": "1..*"
+                "0.FDO/Cardinality": "1"
             }
         },
         { "0.FDO/Attribute": "0.FDO/SPARQL_Check" }
