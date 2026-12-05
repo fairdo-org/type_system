@@ -40,25 +40,7 @@
         { "0.FDO/Profile": "0.FDO/AttributeDefAttrRef" },
         { "0.FDO/Data": "self" },
         { "0.FDO/Name": "FDO_metadata" },
-        { "0.FDO/Description": "The 0.FDO/Metadata attribute is the entry point to find metadata files associated with an FDO." },
-        { "0.FDO/Cardinality": "0..*" }
-    ],
-    "0.FDO/MetadataAsSelf": [
-        { "0.FDO/Type": "0.FDO/Profile" },
-        { "0.FDO/Profile": "0.FDO/AttributeDefSyntax" },
-        { "0.FDO/Data": "self" },
-        { "0.FDO/Name": "FDO_metadata_as_self" },
-        { "0.FDO/Description": "If identified resource is physical or conceptual, the string \"self\" is used as the value of 0.FDO/Metadata." },
-        { "0.FDO/Cardinality": "0..1" },
-        { "0.FDO/PrimitiveDataType": "string" },
-        { "0.FDO/Whitelist": "self" }
-    ],
-    "0.FDO/MetadataAsAttrRef": [
-        { "0.FDO/Type": "0.FDO/Profile" },
-        { "0.FDO/Profile": "0.FDO/AttributeDefAttrRef" },
-        { "0.FDO/Data": "self" },
-        { "0.FDO/Name": "FDO_metadata_as_attr" },
-        { "0.FDO/Description": "If the identified resource is digital, 0.FDO/Metadata points to the attribute that references the digital resource." },
+        { "0.FDO/Description": "The 0.FDO/Metadata attribute is the entry point to find metadata files associated with an FDO. The contents of the FDO record are considered to be metadata and thus do not need to be referenced. 0.FDO/Metadata only points to the attribute(s) that reference(s) to additional, externally stored metadata for this FDO." },
         { "0.FDO/Cardinality": "0..*" }
     ],
     "0.FDO/Profile": [
@@ -68,8 +50,7 @@
         { "0.FDO/Name": "FDO_profile" },
         { "0.FDO/Description": "This attribute points to a FDO profile. The FDO profile is a template for any FDO record instantiating this profile." },
         { "0.FDO/Cardinality": "1..*" },
-        { "0.FDO/AllowedProfileInProfileRef": "0.FDO/ProfileDef" },
-        { "0.FDO/AllowedProfileInProfileRef": "0.FDO/Root" }
+        { "0.FDO/AllowedProfileInProfileRef": "0.FDO/ProfileDef" }
     ],
     "0.FDO/Name": [
         { "0.FDO/Type": "0.FDO/Profile" },
@@ -191,30 +172,18 @@
         { "0.FDO/Profile": "0.FDO/AttributeDefProfileRef" },
         { "0.FDO/Data": "self" },
         { "0.FDO/Name": "FDO_allowed_attribute_in_union" },
-        { "0.FDO/Description": "An attribute that is part of a union. The value is either a reference to an attribute, or a combination of an attribute and a localized cardinality." },
+        { "0.FDO/Description": "An attribute that is part of a union. The value is a PID referring to an attribute definition FDO." },
         { "0.FDO/Cardinality": "0..*" },
-        { "0.FDO/AllowedProfileInProfileRef": "0.FDO/AttributeDef" },
-        { "0.FDO/AllowedProfileInProfileRef": "0.FDO/AttributeDefSyntax" },
-        { "0.FDO/AllowedProfileInProfileRef": "0.FDO/AttributeDefUnion" },
-        { "0.FDO/AllowedProfileInProfileRef": "0.FDO/AttributeDefComb" },
-        { "0.FDO/AllowedProfileInProfileRef": "0.FDO/AttributeDefAttrRef" },
-        { "0.FDO/AllowedProfileInProfileRef": "0.FDO/AttributeDefProfileRef" },
-        { "0.FDO/AllowedProfileInProfileRef": "0.FDO/AttributeDefVocabularyRef"}
+        { "0.FDO/AllowedProfileInProfileRef": "0.FDO/AttributeDef" }
     ],
     "0.FDO/BasicAttribute": [
         { "0.FDO/Type": "0.FDO/Profile" },
         { "0.FDO/Profile": "0.FDO/AttributeDefProfileRef" },
         { "0.FDO/Data": "self" },
         { "0.FDO/Name": "FDO_basic_attribute" },
-        { "0.FDO/Description": "A reference (PID) to an FDO attribute. Used in profiles, unions and inline combinations to specify which attributes must be in FDOs." },
+        { "0.FDO/Description": "A reference (PID) to an FDO attribute definition. Used in profiles and inline combinations to indicate that an attribute is used without any modification." },
         { "0.FDO/Cardinality": "0..*" },
-        { "0.FDO/AllowedProfileInProfileRef": "0.FDO/AttributeDef" },
-        { "0.FDO/AllowedProfileInProfileRef": "0.FDO/AttributeDefSyntax" },
-        { "0.FDO/AllowedProfileInProfileRef": "0.FDO/AttributeDefUnion" },
-        { "0.FDO/AllowedProfileInProfileRef": "0.FDO/AttributeDefComb" },
-        { "0.FDO/AllowedProfileInProfileRef": "0.FDO/AttributeDefAttrRef" },
-        { "0.FDO/AllowedProfileInProfileRef": "0.FDO/AttributeDefProfileRef" },
-        { "0.FDO/AllowedProfileInProfileRef": "0.FDO/AttributeDefVocabularyRef"}
+        { "0.FDO/AllowedProfileInProfileRef": "0.FDO/AttributeDef" }
     ],
     "0.FDO/RefinedAttribute": [
         { "0.FDO/Type": "0.FDO/Profile" },
@@ -230,7 +199,7 @@
         { "0.FDO/Type": "0.FDO/Profile" },
         { "0.FDO/Profile": "0.FDO/AttributeDefSyntax" },
         { "0.FDO/Data": "self" },
-        { "0.FDO/Name": "FDO_prohibition_of_additional_ attributes" },
+        { "0.FDO/Name": "FDO_prohibition_of_additional_attributes" },
         { "0.FDO/Description": "If this attribute is not set or has a false value, additional attributes are allowed (recommended value)" },
         { "0.FDO/Cardinality": "0..1" },
         { "0.FDO/PrimitiveDataType": "boolean" }
@@ -241,7 +210,7 @@
         { "0.FDO/Profile": "0.FDO/AttributeDefSyntax" },
         { "0.FDO/Data": "self" },
         { "0.FDO/Name": "FDO_extends_profile" },
-        { "0.FDO/Description": "Reference to another profile that is extended by this profile." },
+        { "0.FDO/Description": "The value of this attribute references one or more parent profiles, transitively inheriting and applying all of their defined attributes. The profile this attribute is used in is extended from those parents according to the rules defined by the profile extension mechanism." },
         { "0.FDO/Cardinality": "0..*" },
         { "0.FDO/PrimitiveDataType": "string" },
         { "0.FDO/AllowedProfileInProfileRef": "0.FDO/ProfileDef" }
@@ -261,19 +230,18 @@
         { "0.FDO/Profile": "0.FDO/AttributeDefSyntax" },
         { "0.FDO/Data": "self" },
         { "0.FDO/Name": "FDO_validation_strategy_for_combination" },
-        { "0.FDO/Description": "An attribute can use several validation mechanisms simultaneously. Which validation mechanism applies depends on the profile(s) used by the attribute definition: 0.FDO/AttributeDefSyntax, 0.FDO/AttributeDefComb, 0.FDO/AttributeDefUnion, 0.FDO/AttributeDefProfileRef, 0.FDO/AttributeDefVocabularyRef, and 0.FDO/AttributeDefAttrRef. If several of these profiles are used by one attribute definition, 0.FDO/ValidationStrategyForCombination determines whether at least one validation mechanism must apply (anyof), or all of them (allof). The default is allof, in which case the attribute can be omitted." },
+        { "0.FDO/Description": "An attribute can use several validation mechanisms simultaneously. Which validation mechanism applies depends on the profile(s) used by the attribute definition, e.g., 0.FDO/AttributeDefSyntax, 0.FDO/AttributeDefComb, 0.FDO/AttributeDefUnion, 0.FDO/AttributeDefProfileRef, 0.FDO/AttributeDefVocabularyRef, and 0.FDO/AttributeDefAttrRef. If several of these profiles are used by one attribute definition, 0.FDO/ValidationStrategyForCombination determines whether at least one validation mechanism must apply (anyof), or all of them (allof). The default is allof, in which case the attribute can be omitted." },
         { "0.FDO/Cardinality": "0..1" },
         { "0.FDO/PrimitiveDataType": "string" },
         { "0.FDO/Whitelist": "anyof" },
         { "0.FDO/Whitelist": "allof" }
     ],
-
     "0.FDO/ImportVocabulary": [
         { "0.FDO/Type": "0.FDO/Profile" },
         { "0.FDO/Profile": "0.FDO/AttributeDefProfileRef" },
         { "0.FDO/Data": "self" },
         { "0.FDO/Name": "FDO_vocabulary_import" },
-        { "0.FDO/Description": "The value references an FDO representing a vocabulary." },
+        { "0.FDO/Description": "The value of this attribute references an FDO representing a vocabulary. The external vocabulary mechanism uses it to allow any terms of this vocabulary to be used as a key for another FDO attribute." },
         { "0.FDO/Cardinality": "0..*" },
         { "0.FDO/AllowedProfileInProfileRef": "0.FDO/VocabularyDef" }
     ],
@@ -355,12 +323,12 @@
         { "0.FDO/Attribute": "0.FDO/Attribute" },
         { "0.FDO/ExtendsProfile": "0.FDO/Root" }
     ],
-        "0.FDO/AttributeDef": [
+    "0.FDO/AttributeDef": [
         { "0.FDO/Type": "0.FDO/Profile" },
         { "0.FDO/Profile": "0.FDO/ProfileDef" },
         { "0.FDO/Data": "self" },
         { "0.FDO/Name": "FDO_attribute_definition_profile" },
-        { "0.FDO/Description": "This FDO profile is the base template to define new attributes. It is extended by six different templates: 0.FDO/AttributeDefSyntax, 0.FDO/AttributeDefComb, 0.FDO/AttributeDefUnion, 0.FDO/AttributeDefProfileRef, 0.FDO/AttributeDefVocabularyRef and 0.FDO/AttributeDefAttrRef. Each of those templates can be instantiated to define new attributes based on certain validation rules. An attribute that only instantiates 0.FDO/AttributeDef (and none of the extending templates) is validated to be a string." },
+        { "0.FDO/Description": "This FDO profile is the base template to define new attributes. It must be extended by any attribute validation mechanism, such as 0.FDO/AttributeDefSyntax, 0.FDO/AttributeDefComb, 0.FDO/AttributeDefUnion, 0.FDO/AttributeDefProfileRef, 0.FDO/AttributeDefVocabularyRef and 0.FDO/AttributeDefAttrRef. Each of those templates can be instantiated to define new attributes based on certain validation rules. An attribute that only instantiates 0.FDO/AttributeDef (and none of the extending templates) is validated to be a string." },
         { "0.FDO/ExtendsProfile": "0.FDO/Root" },
         {
             "0.FDO/Attribute": {
@@ -381,14 +349,19 @@
         { "0.FDO/Type": "0.FDO/Profile" },
         { "0.FDO/Profile": "0.FDO/ProfileDef" },
         { "0.FDO/Data": "self" },
-        { "0.FDO/Name": "FDO_attribute_definition_profile_" },
+        { "0.FDO/Name": "FDO_attribute_definition_profile_for_syntax" },
         { "0.FDO/Description": "This profile is the template to define new basic attributes (i.e., attributes that are based on syntactically validatable expressions)." },
         { "0.FDO/ExtendsProfile": "0.FDO/AttributeDef" },
         { "0.FDO/Attribute": "0.FDO/Regex" },
         { "0.FDO/Attribute": "0.FDO/NumericInterval" },
         { "0.FDO/Attribute": "0.FDO/Whitelist" },
         { "0.FDO/Attribute": "0.FDO/Blacklist" },
-        { "0.FDO/Attribute": "0.FDO/PrimitiveDataType" }
+        {
+            "0.FDO/Attribute": {
+                "0.FDO/BasicAttribute": "0.FDO/PrimitiveDataType",
+                "0.FDO/Cardinality": "1"
+            }
+        }
     ],
     "0.FDO/AttributeDefProfileRef": [
         { "0.FDO/Type": "0.FDO/Profile" },
@@ -403,7 +376,7 @@
         { "0.FDO/Type": "0.FDO/Profile" },
         { "0.FDO/Profile": "0.FDO/ProfileDef" },
         { "0.FDO/Data": "self" },
-        { "0.FDO/Name": "FDO_attribute_definition_profile_" },
+        { "0.FDO/Name": "FDO_attribute_definition_profile_for_attribute_referencing" },
         { "0.FDO/Description": "This profile is the template to define a new attribute that uses the attribute referencing mechanism." },
         { "0.FDO/ExtendsProfile": "0.FDO/AttributeDef" },
         { "0.FDO/Attribute": "0.FDO/AllowedAttributeInAttrRef" },
@@ -434,17 +407,27 @@
         { "0.FDO/Name": "FDO_attribute_definition_profile_for_external_vocabulary_referencing" },
         { "0.FDO/Description": "This profile is the template to define a new attribute that uses the external vocabulary referencing mechanism." },
         { "0.FDO/ExtendsProfile": "0.FDO/AttributeDef" },
-        { "0.FDO/Attribute": "0.FDO/ImportVocabulary" },
+        {
+            "0.FDO/Attribute": {
+                "0.FDO/BasicAttribute": "0.FDO/ImportVocabulary",
+                "0.FDO/Cardinality": "1"
+            }
+        },
         { "0.FDO/Attribute": "0.FDO/SPARQL_Check" }
     ],
     "0.FDO/VocabularyDef": [
         { "0.FDO/Type": "0.FDO/Profile" },
         { "0.FDO/Profile": "0.FDO/ProfileDef" },
         { "0.FDO/Data": "self" },
-        { "0.FDO/Name": "FDO_vocabulary_defintion_profile" },
+        { "0.FDO/Name": "FDO_vocabulary_definition_profile" },
         { "0.FDO/Description": "This profile specifies how to describe vocabularies such that they can be imported into an FDO." },
         { "0.FDO/ExtendsProfile": "0.FDO/Root" },
-        { "0.FDO/Attribute": "0.FDO/Name" },
+        {
+            "0.FDO/Attribute": {
+                "0.FDO/BasicAttribute": "0.FDO/Name",
+                "0.FDO/Cardinality": "1..*"
+            }
+        },
         { "0.FDO/Attribute": "0.FDO/Description" },
         { "0.FDO/Attribute": "0.FDO/VocabularyPrefix" },
         { "0.FDO/Attribute": "0.FDO/LandingPage" },
