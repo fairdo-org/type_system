@@ -1,5 +1,5 @@
-AUTHENTICATE PUBKEY:301:0.NA/21.11101
-/Users/sbinger/Projects/ePIC/Prefix_Administration/21.11101/301_0_NA_21_11101
+AUTHENTICATE PUBKEY:<index>:<handle>
+<path_to_key>
 
 CREATE 21.11101/Type
 100 HS_ADMIN 86400 1110 ADMIN 301:111111111111:0.NA/21.11101
@@ -47,27 +47,7 @@ CREATE 21.11101/Metadata
 2 21.11101/Profile 86400 1110 UTF8 21.11101/AttributeDefAttrRef
 3 21.11101/Data 86400 1110 UTF8 self
 4 21.11101/Name 86400 1110 UTF8 FDO_metadata
-5 21.11101/Description 86400 1110 UTF8 The 21.11101/Metadata attribute is the entry point to find metadata files associated with an FDO.
-6 21.11101/Cardinality 86400 1110 UTF8 0..*
-
-CREATE 21.11101/MetadataAsSelf
-100 HS_ADMIN 86400 1110 ADMIN 301:111111111111:0.NA/21.11101
-1 21.11101/Type 86400 1110 UTF8 21.11101/Profile
-2 21.11101/Profile 86400 1110 UTF8 21.11101/AttributeDefSyntax
-3 21.11101/Data 86400 1110 UTF8 self
-4 21.11101/Name 86400 1110 UTF8 FDO_metadata_as_self
-5 21.11101/Description 86400 1110 UTF8 If identified resource is physical or conceptual, the string "self" is used as the value of 21.11101/Metadata.
-6 21.11101/Cardinality 86400 1110 UTF8 0..1
-7 21.11101/PrimitiveDataType 86400 1110 UTF8 string
-8 21.11101/Whitelist 86400 1110 UTF8 self
-
-CREATE 21.11101/MetadataAsAttrRef
-100 HS_ADMIN 86400 1110 ADMIN 301:111111111111:0.NA/21.11101
-1 21.11101/Type 86400 1110 UTF8 21.11101/Profile
-2 21.11101/Profile 86400 1110 UTF8 21.11101/AttributeDefAttrRef
-3 21.11101/Data 86400 1110 UTF8 self
-4 21.11101/Name 86400 1110 UTF8 FDO_metadata_as_attr
-5 21.11101/Description 86400 1110 UTF8 If the identified resource is digital, 21.11101/Metadata points to the attribute that references the digital resource.
+5 21.11101/Description 86400 1110 UTF8 The 21.11101/Metadata attribute is the entry point to find metadata files associated with an FDO. The contents of the FDO record are considered to be metadata and thus do not need to be referenced. 21.11101/Metadata only points to the attribute(s) that reference(s) to additional, externally stored metadata for this FDO.
 6 21.11101/Cardinality 86400 1110 UTF8 0..*
 
 CREATE 21.11101/Profile
@@ -79,7 +59,6 @@ CREATE 21.11101/Profile
 5 21.11101/Description 86400 1110 UTF8 This attribute points to a FDO profile. The FDO profile is a template for any FDO record instantiating this profile.
 6 21.11101/Cardinality 86400 1110 UTF8 1..*
 7 21.11101/AllowedProfileInProfileRef 86400 1110 UTF8 21.11101/ProfileDef
-8 21.11101/AllowedProfileInProfileRef 86400 1110 UTF8 21.11101/Root
 
 CREATE 21.11101/Name
 100 HS_ADMIN 86400 1110 ADMIN 301:111111111111:0.NA/21.11101
@@ -214,15 +193,9 @@ CREATE 21.11101/AllowedAttributeInUnion
 2 21.11101/Profile 86400 1110 UTF8 21.11101/AttributeDefProfileRef
 3 21.11101/Data 86400 1110 UTF8 self
 4 21.11101/Name 86400 1110 UTF8 FDO_allowed_attribute_in_union
-5 21.11101/Description 86400 1110 UTF8 An attribute that is part of a union. The value is either a reference to an attribute, or a combination of an attribute and a localized cardinality.
+5 21.11101/Description 86400 1110 UTF8 An attribute that is part of a union. The value is a PID referring to an attribute definition FDO.
 6 21.11101/Cardinality 86400 1110 UTF8 0..*
 7 21.11101/AllowedProfileInProfileRef 86400 1110 UTF8 21.11101/AttributeDef
-8 21.11101/AllowedProfileInProfileRef 86400 1110 UTF8 21.11101/AttributeDefSyntax
-9 21.11101/AllowedProfileInProfileRef 86400 1110 UTF8 21.11101/AttributeDefUnion
-10 21.11101/AllowedProfileInProfileRef 86400 1110 UTF8 21.11101/AttributeDefComb
-11 21.11101/AllowedProfileInProfileRef 86400 1110 UTF8 21.11101/AttributeDefAttrRef
-12 21.11101/AllowedProfileInProfileRef 86400 1110 UTF8 21.11101/AttributeDefProfileRef
-13 21.11101/AllowedProfileInProfileRef 86400 1110 UTF8 21.11101/AttributeDefVocabularyRef
 
 CREATE 21.11101/BasicAttribute
 100 HS_ADMIN 86400 1110 ADMIN 301:111111111111:0.NA/21.11101
@@ -230,15 +203,9 @@ CREATE 21.11101/BasicAttribute
 2 21.11101/Profile 86400 1110 UTF8 21.11101/AttributeDefProfileRef
 3 21.11101/Data 86400 1110 UTF8 self
 4 21.11101/Name 86400 1110 UTF8 FDO_basic_attribute
-5 21.11101/Description 86400 1110 UTF8 A reference (PID) to an FDO attribute. Used in profiles, unions and inline combinations to specify which attributes must be in FDOs.
+5 21.11101/Description 86400 1110 UTF8 A reference (PID) to an FDO attribute definition. Used in profiles and inline combinations to indicate that an attribute is used without any modification.
 6 21.11101/Cardinality 86400 1110 UTF8 0..*
 7 21.11101/AllowedProfileInProfileRef 86400 1110 UTF8 21.11101/AttributeDef
-8 21.11101/AllowedProfileInProfileRef 86400 1110 UTF8 21.11101/AttributeDefSyntax
-9 21.11101/AllowedProfileInProfileRef 86400 1110 UTF8 21.11101/AttributeDefUnion
-10 21.11101/AllowedProfileInProfileRef 86400 1110 UTF8 21.11101/AttributeDefComb
-11 21.11101/AllowedProfileInProfileRef 86400 1110 UTF8 21.11101/AttributeDefAttrRef
-12 21.11101/AllowedProfileInProfileRef 86400 1110 UTF8 21.11101/AttributeDefProfileRef
-13 21.11101/AllowedProfileInProfileRef 86400 1110 UTF8 21.11101/AttributeDefVocabularyRef
 
 CREATE 21.11101/RefinedAttribute
 100 HS_ADMIN 86400 1110 ADMIN 301:111111111111:0.NA/21.11101
@@ -256,7 +223,7 @@ CREATE 21.11101/DenyAdditionalAttributes
 1 21.11101/Type 86400 1110 UTF8 21.11101/Profile
 2 21.11101/Profile 86400 1110 UTF8 21.11101/AttributeDefSyntax
 3 21.11101/Data 86400 1110 UTF8 self
-4 21.11101/Name 86400 1110 UTF8 FDO_prohibition_of_additional_ attributes
+4 21.11101/Name 86400 1110 UTF8 FDO_prohibition_of_additional_attributes
 5 21.11101/Description 86400 1110 UTF8 If this attribute is not set or has a false value, additional attributes are allowed (recommended value)
 6 21.11101/Cardinality 86400 1110 UTF8 0..1
 7 21.11101/PrimitiveDataType 86400 1110 UTF8 boolean
@@ -268,7 +235,7 @@ CREATE 21.11101/ExtendsProfile
 3 21.11101/Profile 86400 1110 UTF8 21.11101/AttributeDefSyntax
 4 21.11101/Data 86400 1110 UTF8 self
 5 21.11101/Name 86400 1110 UTF8 FDO_extends_profile
-6 21.11101/Description 86400 1110 UTF8 Reference to another profile that is extended by this profile.
+6 21.11101/Description 86400 1110 UTF8 The value of this attribute references one or more parent profiles, transitively inheriting and applying all of their defined attributes. The profile this attribute is used in is extended from those parents according to the rules defined by the profile extension mechanism.
 7 21.11101/Cardinality 86400 1110 UTF8 0..*
 8 21.11101/PrimitiveDataType 86400 1110 UTF8 string
 9 21.11101/AllowedProfileInProfileRef 86400 1110 UTF8 21.11101/ProfileDef
@@ -290,7 +257,7 @@ CREATE 21.11101/ValidationStrategyForCombination
 2 21.11101/Profile 86400 1110 UTF8 21.11101/AttributeDefSyntax
 3 21.11101/Data 86400 1110 UTF8 self
 4 21.11101/Name 86400 1110 UTF8 FDO_validation_strategy_for_combination
-5 21.11101/Description 86400 1110 UTF8 An attribute can use several validation mechanisms simultaneously. Which validation mechanism applies depends on the profile(s) used by the attribute definition: 21.11101/AttributeDefSyntax, 21.11101/AttributeDefComb, 21.11101/AttributeDefUnion, 21.11101/AttributeDefProfileRef, 21.11101/AttributeDefVocabularyRef, and 21.11101/AttributeDefAttrRef. If several of these profiles are used by one attribute definition, 21.11101/ValidationStrategyForCombination determines whether at least one validation mechanism must apply (anyof), or all of them (allof). The default is allof, in which case the attribute can be omitted.
+5 21.11101/Description 86400 1110 UTF8 An attribute can use several validation mechanisms simultaneously. Which validation mechanism applies depends on the profile(s) used by the attribute definition, e.g., 21.11101/AttributeDefSyntax, 21.11101/AttributeDefComb, 21.11101/AttributeDefUnion, 21.11101/AttributeDefProfileRef, 21.11101/AttributeDefVocabularyRef, and 21.11101/AttributeDefAttrRef. If several of these profiles are used by one attribute definition, 21.11101/ValidationStrategyForCombination determines whether at least one validation mechanism must apply (anyof), or all of them (allof). The default is allof, in which case the attribute can be omitted.
 6 21.11101/Cardinality 86400 1110 UTF8 0..1
 7 21.11101/PrimitiveDataType 86400 1110 UTF8 string
 8 21.11101/Whitelist 86400 1110 UTF8 anyof
@@ -302,7 +269,7 @@ CREATE 21.11101/ImportVocabulary
 2 21.11101/Profile 86400 1110 UTF8 21.11101/AttributeDefProfileRef
 3 21.11101/Data 86400 1110 UTF8 self
 4 21.11101/Name 86400 1110 UTF8 FDO_vocabulary_import
-5 21.11101/Description 86400 1110 UTF8 The value references an FDO representing a vocabulary.
+5 21.11101/Description 86400 1110 UTF8 The value of this attribute references an FDO representing a vocabulary. The external vocabulary mechanism uses it to allow any terms of this vocabulary to be used as a key for another FDO attribute.
 6 21.11101/Cardinality 86400 1110 UTF8 0..*
 7 21.11101/AllowedProfileInProfileRef 86400 1110 UTF8 21.11101/VocabularyDef
 
@@ -392,7 +359,7 @@ CREATE 21.11101/AttributeDef
 2 21.11101/Profile 86400 1110 UTF8 21.11101/ProfileDef
 3 21.11101/Data 86400 1110 UTF8 self
 4 21.11101/Name 86400 1110 UTF8 FDO_attribute_definition_profile
-5 21.11101/Description 86400 1110 UTF8 This FDO profile is the base template to define new attributes. It is extended by six different templates: 21.11101/AttributeDefSyntax, 21.11101/AttributeDefComb, 21.11101/AttributeDefUnion, 21.11101/AttributeDefProfileRef, 21.11101/AttributeDefVocabularyRef and 21.11101/AttributeDefAttrRef. Each of those templates can be instantiated to define new attributes based on certain validation rules. An attribute that only instantiates 21.11101/AttributeDef (and none of the extending templates) is validated to be a string.
+5 21.11101/Description 86400 1110 UTF8 This FDO profile is the base template to define new attributes. It must be extended by any attribute validation mechanism, such as 21.11101/AttributeDefSyntax, 21.11101/AttributeDefComb, 21.11101/AttributeDefUnion, 21.11101/AttributeDefProfileRef, 21.11101/AttributeDefVocabularyRef and 21.11101/AttributeDefAttrRef. Each of those templates can be instantiated to define new attributes based on certain validation rules. An attribute that only instantiates 21.11101/AttributeDef (and none of the extending templates) is validated to be a string.
 6 21.11101/ExtendsProfile 86400 1110 UTF8 21.11101/Root
 7 21.11101/Attribute 86400 1110 UTF8 {"21.11101/BasicAttribute":"21.11101/Name","21.11101/Cardinality":"1..*"}
 8 21.11101/Attribute 86400 1110 UTF8 21.11101/Description
@@ -404,14 +371,14 @@ CREATE 21.11101/AttributeDefSyntax
 1 21.11101/Type 86400 1110 UTF8 21.11101/Profile
 2 21.11101/Profile 86400 1110 UTF8 21.11101/ProfileDef
 3 21.11101/Data 86400 1110 UTF8 self
-4 21.11101/Name 86400 1110 UTF8 FDO_attribute_definition_profile_
+4 21.11101/Name 86400 1110 UTF8 FDO_attribute_definition_profile_for_syntax
 5 21.11101/Description 86400 1110 UTF8 This profile is the template to define new basic attributes (i.e., attributes that are based on syntactically validatable expressions).
 6 21.11101/ExtendsProfile 86400 1110 UTF8 21.11101/AttributeDef
 7 21.11101/Attribute 86400 1110 UTF8 21.11101/Regex
 8 21.11101/Attribute 86400 1110 UTF8 21.11101/NumericInterval
 9 21.11101/Attribute 86400 1110 UTF8 21.11101/Whitelist
 10 21.11101/Attribute 86400 1110 UTF8 21.11101/Blacklist
-11 21.11101/Attribute 86400 1110 UTF8 21.11101/PrimitiveDataType
+11 21.11101/Attribute 86400 1110 UTF8 {"21.11101/BasicAttribute":"21.11101/PrimitiveDataType","21.11101/Cardinality":"1"}
 
 CREATE 21.11101/AttributeDefProfileRef
 100 HS_ADMIN 86400 1110 ADMIN 301:111111111111:0.NA/21.11101
@@ -428,7 +395,7 @@ CREATE 21.11101/AttributeDefAttrRef
 1 21.11101/Type 86400 1110 UTF8 21.11101/Profile
 2 21.11101/Profile 86400 1110 UTF8 21.11101/ProfileDef
 3 21.11101/Data 86400 1110 UTF8 self
-4 21.11101/Name 86400 1110 UTF8 FDO_attribute_definition_profile_
+4 21.11101/Name 86400 1110 UTF8 FDO_attribute_definition_profile_for_attribute_referencing
 5 21.11101/Description 86400 1110 UTF8 This profile is the template to define a new attribute that uses the attribute referencing mechanism.
 6 21.11101/ExtendsProfile 86400 1110 UTF8 21.11101/AttributeDef
 7 21.11101/Attribute 86400 1110 UTF8 21.11101/AllowedAttributeInAttrRef
@@ -462,7 +429,7 @@ CREATE 21.11101/AttributeDefVocabularyRef
 4 21.11101/Name 86400 1110 UTF8 FDO_attribute_definition_profile_for_external_vocabulary_referencing
 5 21.11101/Description 86400 1110 UTF8 This profile is the template to define a new attribute that uses the external vocabulary referencing mechanism.
 6 21.11101/ExtendsProfile 86400 1110 UTF8 21.11101/AttributeDef
-7 21.11101/Attribute 86400 1110 UTF8 21.11101/ImportVocabulary
+7 21.11101/Attribute 86400 1110 UTF8 {"21.11101/BasicAttribute":"21.11101/ImportVocabulary","21.11101/Cardinality":"1"}
 8 21.11101/Attribute 86400 1110 UTF8 21.11101/SPARQL_Check
 
 CREATE 21.11101/VocabularyDef
@@ -470,10 +437,10 @@ CREATE 21.11101/VocabularyDef
 1 21.11101/Type 86400 1110 UTF8 21.11101/Profile
 2 21.11101/Profile 86400 1110 UTF8 21.11101/ProfileDef
 3 21.11101/Data 86400 1110 UTF8 self
-4 21.11101/Name 86400 1110 UTF8 FDO_vocabulary_defintion_profile
+4 21.11101/Name 86400 1110 UTF8 FDO_vocabulary_definition_profile
 5 21.11101/Description 86400 1110 UTF8 This profile specifies how to describe vocabularies such that they can be imported into an FDO.
 6 21.11101/ExtendsProfile 86400 1110 UTF8 21.11101/Root
-7 21.11101/Attribute 86400 1110 UTF8 21.11101/Name
+7 21.11101/Attribute 86400 1110 UTF8 {"21.11101/BasicAttribute":"21.11101/Name","21.11101/Cardinality":"1..*"}
 8 21.11101/Attribute 86400 1110 UTF8 21.11101/Description
 9 21.11101/Attribute 86400 1110 UTF8 21.11101/VocabularyPrefix
 10 21.11101/Attribute 86400 1110 UTF8 21.11101/LandingPage
