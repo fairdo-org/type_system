@@ -106,53 +106,7 @@
             <fdo:Value>FDO_metadata</fdo:Value>
         </fdo:Attribute>
         <fdo:Attribute pid="0.FDO/Description">
-            <fdo:Value>The 0.FDO/Metadata attribute is the entry point to find metadata files associated with an FDO.</fdo:Value>
-        </fdo:Attribute>
-        <fdo:Attribute pid="0.FDO/Cardinality">
-            <fdo:Value>0..*</fdo:Value>
-        </fdo:Attribute>
-    </fdo:FDORecord>
-    <fdo:FDORecord>
-        <fdo:Attribute pid="0.FDO/Type">
-            <fdo:Value>0.FDO/Profile</fdo:Value>
-        </fdo:Attribute>
-        <fdo:Attribute pid="0.FDO/Profile">
-            <fdo:Value>0.FDO/AttributeDefSyntax</fdo:Value>
-        </fdo:Attribute>
-        <fdo:Attribute pid="0.FDO/Data">
-            <fdo:Value>self</fdo:Value>
-        </fdo:Attribute>
-        <fdo:Attribute pid="0.FDO/Name">
-            <fdo:Value>FDO_metadata_as_self</fdo:Value>
-        </fdo:Attribute>
-        <fdo:Attribute pid="0.FDO/Description">
-            <fdo:Value>If identified resource is physical or conceptual, the string "self" is used as the value of 0.FDO/Metadata.</fdo:Value>
-        </fdo:Attribute>
-        <fdo:Attribute pid="0.FDO/Cardinality">
-            <fdo:Value>0..1</fdo:Value>
-        </fdo:Attribute>
-        <fdo:Attribute pid="0.FDO/PrimitiveDataType">
-            <fdo:Value>string</fdo:Value>
-        </fdo:Attribute>
-        <fdo:Attribute pid="0.FDO/Whitelist">
-            <fdo:Value>self</fdo:Value>
-        </fdo:Attribute>
-    </fdo:FDORecord>
-    <fdo:FDORecord>
-        <fdo:Attribute pid="0.FDO/Type">
-            <fdo:Value>0.FDO/Profile</fdo:Value>
-        </fdo:Attribute>
-        <fdo:Attribute pid="0.FDO/Profile">
-            <fdo:Value>0.FDO/AttributeDefAttrRef</fdo:Value>
-        </fdo:Attribute>
-        <fdo:Attribute pid="0.FDO/Data">
-            <fdo:Value>self</fdo:Value>
-        </fdo:Attribute>
-        <fdo:Attribute pid="0.FDO/Name">
-            <fdo:Value>FDO_metadata_as_attr</fdo:Value>
-        </fdo:Attribute>
-        <fdo:Attribute pid="0.FDO/Description">
-            <fdo:Value>If the identified resource is digital, 0.FDO/Metadata points to the attribute that references the digital resource.</fdo:Value>
+            <fdo:Value>The 0.FDO/Metadata attribute is the entry point to find metadata files associated with an FDO. The contents of the FDO record are considered to be metadata and thus do not need to be referenced. 0.FDO/Metadata only points to the attribute(s) that reference(s) to additional, externally stored metadata for this FDO.</fdo:Value>
         </fdo:Attribute>
         <fdo:Attribute pid="0.FDO/Cardinality">
             <fdo:Value>0..*</fdo:Value>
@@ -179,9 +133,6 @@
         </fdo:Attribute>
         <fdo:Attribute pid="0.FDO/AllowedProfileInProfileRef">
             <fdo:Value>0.FDO/ProfileDef</fdo:Value>
-        </fdo:Attribute>
-        <fdo:Attribute pid="0.FDO/AllowedProfileInProfileRef">
-            <fdo:Value>0.FDO/Root</fdo:Value>
         </fdo:Attribute>
     </fdo:FDORecord>
     <fdo:FDORecord>
@@ -495,31 +446,13 @@
             <fdo:Value>FDO_allowed_attribute_in_union</fdo:Value>
         </fdo:Attribute>
         <fdo:Attribute pid="0.FDO/Description">
-            <fdo:Value>An attribute that is part of a union. The value is either a reference to an attribute, or a combination of an attribute and a localized cardinality.</fdo:Value>
+            <fdo:Value>An attribute that is part of a union. The value is a PID referring to an attribute definition FDO.</fdo:Value>
         </fdo:Attribute>
         <fdo:Attribute pid="0.FDO/Cardinality">
             <fdo:Value>0..*</fdo:Value>
         </fdo:Attribute>
         <fdo:Attribute pid="0.FDO/AllowedProfileInProfileRef">
             <fdo:Value>0.FDO/AttributeDef</fdo:Value>
-        </fdo:Attribute>
-        <fdo:Attribute pid="0.FDO/AllowedProfileInProfileRef">
-            <fdo:Value>0.FDO/AttributeDefSyntax</fdo:Value>
-        </fdo:Attribute>
-        <fdo:Attribute pid="0.FDO/AllowedProfileInProfileRef">
-            <fdo:Value>0.FDO/AttributeDefUnion</fdo:Value>
-        </fdo:Attribute>
-        <fdo:Attribute pid="0.FDO/AllowedProfileInProfileRef">
-            <fdo:Value>0.FDO/AttributeDefComb</fdo:Value>
-        </fdo:Attribute>
-        <fdo:Attribute pid="0.FDO/AllowedProfileInProfileRef">
-            <fdo:Value>0.FDO/AttributeDefAttrRef</fdo:Value>
-        </fdo:Attribute>
-        <fdo:Attribute pid="0.FDO/AllowedProfileInProfileRef">
-            <fdo:Value>0.FDO/AttributeDefProfileRef</fdo:Value>
-        </fdo:Attribute>
-        <fdo:Attribute pid="0.FDO/AllowedProfileInProfileRef">
-            <fdo:Value>0.FDO/AttributeDefVocabularyRef</fdo:Value>
         </fdo:Attribute>
     </fdo:FDORecord>
     <fdo:FDORecord>
@@ -536,31 +469,13 @@
             <fdo:Value>FDO_basic_attribute</fdo:Value>
         </fdo:Attribute>
         <fdo:Attribute pid="0.FDO/Description">
-            <fdo:Value>A reference (PID) to an FDO attribute. Used in profiles, unions and inline combinations to specify which attributes must be in FDOs.</fdo:Value>
+            <fdo:Value>A reference (PID) to an FDO attribute definition. Used in profiles and inline combinations to indicate that an attribute is used without any modification.</fdo:Value>
         </fdo:Attribute>
         <fdo:Attribute pid="0.FDO/Cardinality">
             <fdo:Value>0..*</fdo:Value>
         </fdo:Attribute>
         <fdo:Attribute pid="0.FDO/AllowedProfileInProfileRef">
             <fdo:Value>0.FDO/AttributeDef</fdo:Value>
-        </fdo:Attribute>
-        <fdo:Attribute pid="0.FDO/AllowedProfileInProfileRef">
-            <fdo:Value>0.FDO/AttributeDefSyntax</fdo:Value>
-        </fdo:Attribute>
-        <fdo:Attribute pid="0.FDO/AllowedProfileInProfileRef">
-            <fdo:Value>0.FDO/AttributeDefUnion</fdo:Value>
-        </fdo:Attribute>
-        <fdo:Attribute pid="0.FDO/AllowedProfileInProfileRef">
-            <fdo:Value>0.FDO/AttributeDefComb</fdo:Value>
-        </fdo:Attribute>
-        <fdo:Attribute pid="0.FDO/AllowedProfileInProfileRef">
-            <fdo:Value>0.FDO/AttributeDefAttrRef</fdo:Value>
-        </fdo:Attribute>
-        <fdo:Attribute pid="0.FDO/AllowedProfileInProfileRef">
-            <fdo:Value>0.FDO/AttributeDefProfileRef</fdo:Value>
-        </fdo:Attribute>
-        <fdo:Attribute pid="0.FDO/AllowedProfileInProfileRef">
-            <fdo:Value>0.FDO/AttributeDefVocabularyRef</fdo:Value>
         </fdo:Attribute>
     </fdo:FDORecord>
     <fdo:FDORecord>
@@ -600,7 +515,7 @@
             <fdo:Value>self</fdo:Value>
         </fdo:Attribute>
         <fdo:Attribute pid="0.FDO/Name">
-            <fdo:Value>FDO_prohibition_of_additional_ attributes</fdo:Value>
+            <fdo:Value>FDO_prohibition_of_additional_attributes</fdo:Value>
         </fdo:Attribute>
         <fdo:Attribute pid="0.FDO/Description">
             <fdo:Value>If this attribute is not set or has a false value, additional attributes are allowed (recommended value)</fdo:Value>
@@ -629,7 +544,7 @@
             <fdo:Value>FDO_extends_profile</fdo:Value>
         </fdo:Attribute>
         <fdo:Attribute pid="0.FDO/Description">
-            <fdo:Value>Reference to another profile that is extended by this profile.</fdo:Value>
+            <fdo:Value>The value of this attribute references one or more parent profiles, transitively inheriting and applying all of their defined attributes. The profile this attribute is used in is extended from those parents according to the rules defined by the profile extension mechanism.</fdo:Value>
         </fdo:Attribute>
         <fdo:Attribute pid="0.FDO/Cardinality">
             <fdo:Value>0..*</fdo:Value>
@@ -681,7 +596,7 @@
             <fdo:Value>FDO_validation_strategy_for_combination</fdo:Value>
         </fdo:Attribute>
         <fdo:Attribute pid="0.FDO/Description">
-            <fdo:Value>An attribute can use several validation mechanisms simultaneously. Which validation mechanism applies depends on the profile(s) used by the attribute definition: 0.FDO/AttributeDefSyntax, 0.FDO/AttributeDefComb, 0.FDO/AttributeDefUnion, 0.FDO/AttributeDefProfileRef, 0.FDO/AttributeDefVocabularyRef, and 0.FDO/AttributeDefAttrRef. If several of these profiles are used by one attribute definition, 0.FDO/ValidationStrategyForCombination determines whether at least one validation mechanism must apply (anyof), or all of them (allof). The default is allof, in which case the attribute can be omitted.</fdo:Value>
+            <fdo:Value>An attribute can use several validation mechanisms simultaneously. Which validation mechanism applies depends on the profile(s) used by the attribute definition, e.g., 0.FDO/AttributeDefSyntax, 0.FDO/AttributeDefComb, 0.FDO/AttributeDefUnion, 0.FDO/AttributeDefProfileRef, 0.FDO/AttributeDefVocabularyRef, and 0.FDO/AttributeDefAttrRef. If several of these profiles are used by one attribute definition, 0.FDO/ValidationStrategyForCombination determines whether at least one validation mechanism must apply (anyof), or all of them (allof). The default is allof, in which case the attribute can be omitted.</fdo:Value>
         </fdo:Attribute>
         <fdo:Attribute pid="0.FDO/Cardinality">
             <fdo:Value>0..1</fdo:Value>
@@ -710,7 +625,7 @@
             <fdo:Value>FDO_vocabulary_import</fdo:Value>
         </fdo:Attribute>
         <fdo:Attribute pid="0.FDO/Description">
-            <fdo:Value>The value references an FDO representing a vocabulary.</fdo:Value>
+            <fdo:Value>The value of this attribute references an FDO representing a vocabulary. The external vocabulary mechanism uses it to allow any terms of this vocabulary to be used as a key for another FDO attribute.</fdo:Value>
         </fdo:Attribute>
         <fdo:Attribute pid="0.FDO/Cardinality">
             <fdo:Value>0..*</fdo:Value>
@@ -927,7 +842,7 @@
             <fdo:Value>FDO_attribute_definition_profile</fdo:Value>
         </fdo:Attribute>
         <fdo:Attribute pid="0.FDO/Description">
-            <fdo:Value>This FDO profile is the base template to define new attributes. It is extended by six different templates: 0.FDO/AttributeDefSyntax, 0.FDO/AttributeDefComb, 0.FDO/AttributeDefUnion, 0.FDO/AttributeDefProfileRef, 0.FDO/AttributeDefVocabularyRef and 0.FDO/AttributeDefAttrRef. Each of those templates can be instantiated to define new attributes based on certain validation rules. An attribute that only instantiates 0.FDO/AttributeDef (and none of the extending templates) is validated to be a string.</fdo:Value>
+            <fdo:Value>This FDO profile is the base template to define new attributes. It must be extended by any attribute validation mechanism, such as 0.FDO/AttributeDefSyntax, 0.FDO/AttributeDefComb, 0.FDO/AttributeDefUnion, 0.FDO/AttributeDefProfileRef, 0.FDO/AttributeDefVocabularyRef and 0.FDO/AttributeDefAttrRef. Each of those templates can be instantiated to define new attributes based on certain validation rules. An attribute that only instantiates 0.FDO/AttributeDef (and none of the extending templates) is validated to be a string.</fdo:Value>
         </fdo:Attribute>
         <fdo:Attribute pid="0.FDO/ExtendsProfile">
             <fdo:Value>0.FDO/Root</fdo:Value>
@@ -962,7 +877,7 @@
             <fdo:Value>self</fdo:Value>
         </fdo:Attribute>
         <fdo:Attribute pid="0.FDO/Name">
-            <fdo:Value>FDO_attribute_definition_profile_</fdo:Value>
+            <fdo:Value>FDO_attribute_definition_profile_for_syntax</fdo:Value>
         </fdo:Attribute>
         <fdo:Attribute pid="0.FDO/Description">
             <fdo:Value>This profile is the template to define new basic attributes (i.e., attributes that are based on syntactically validatable expressions).</fdo:Value>
@@ -983,7 +898,10 @@
             <fdo:Value>0.FDO/Blacklist</fdo:Value>
         </fdo:Attribute>
         <fdo:Attribute pid="0.FDO/Attribute">
-            <fdo:Value>0.FDO/PrimitiveDataType</fdo:Value>
+            <fdo:Object>
+                <fdo:Field name="0.FDO/BasicAttribute">0.FDO/PrimitiveDataType</fdo:Field>
+                <fdo:Field name="0.FDO/Cardinality">1</fdo:Field>
+            </fdo:Object>
         </fdo:Attribute>
     </fdo:FDORecord>
     <fdo:FDORecord>
@@ -1020,7 +938,7 @@
             <fdo:Value>self</fdo:Value>
         </fdo:Attribute>
         <fdo:Attribute pid="0.FDO/Name">
-            <fdo:Value>FDO_attribute_definition_profile_</fdo:Value>
+            <fdo:Value>FDO_attribute_definition_profile_for_attribute_referencing</fdo:Value>
         </fdo:Attribute>
         <fdo:Attribute pid="0.FDO/Description">
             <fdo:Value>This profile is the template to define a new attribute that uses the attribute referencing mechanism.</fdo:Value>
@@ -1101,7 +1019,10 @@
             <fdo:Value>0.FDO/AttributeDef</fdo:Value>
         </fdo:Attribute>
         <fdo:Attribute pid="0.FDO/Attribute">
-            <fdo:Value>0.FDO/ImportVocabulary</fdo:Value>
+            <fdo:Object>
+                <fdo:Field name="0.FDO/BasicAttribute">0.FDO/ImportVocabulary</fdo:Field>
+                <fdo:Field name="0.FDO/Cardinality">1</fdo:Field>
+            </fdo:Object>
         </fdo:Attribute>
         <fdo:Attribute pid="0.FDO/Attribute">
             <fdo:Value>0.FDO/SPARQL_Check</fdo:Value>
@@ -1118,7 +1039,7 @@
             <fdo:Value>self</fdo:Value>
         </fdo:Attribute>
         <fdo:Attribute pid="0.FDO/Name">
-            <fdo:Value>FDO_vocabulary_defintion_profile</fdo:Value>
+            <fdo:Value>FDO_vocabulary_definition_profile</fdo:Value>
         </fdo:Attribute>
         <fdo:Attribute pid="0.FDO/Description">
             <fdo:Value>This profile specifies how to describe vocabularies such that they can be imported into an FDO.</fdo:Value>
@@ -1127,7 +1048,10 @@
             <fdo:Value>0.FDO/Root</fdo:Value>
         </fdo:Attribute>
         <fdo:Attribute pid="0.FDO/Attribute">
-            <fdo:Value>0.FDO/Name</fdo:Value>
+            <fdo:Object>
+                <fdo:Field name="0.FDO/BasicAttribute">0.FDO/Name</fdo:Field>
+                <fdo:Field name="0.FDO/Cardinality">1..*</fdo:Field>
+            </fdo:Object>
         </fdo:Attribute>
         <fdo:Attribute pid="0.FDO/Attribute">
             <fdo:Value>0.FDO/Description</fdo:Value>

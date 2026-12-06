@@ -42,3 +42,8 @@ To create PIDs using the batchfile you need to download the Handle System and ca
 To validate a PID call:
    `python  tools/handle_validator.py <pid>`
 
+
+### Generate XML representation of the type-system
+
+`python3 json_to_fdo_xml.py -o ../type-system.xml --schema ../xml/1.0/fdo.xsd ../type-system.json``
+
